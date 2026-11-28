@@ -1,35 +1,28 @@
 name: Bot 1 - Chief (Triage & Supervisor)
 
 on:
-  workflow_run:
-    workflows: ["Telegram Alert"]
-    types: [completed]
   issues:
-    types: [opened, labeled]
+    types: [opened]
+  workflow_run:
+    workflows: ["*"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       issue_number:
-        description: "GitHub Issue number for Chief to triage"
+        description: "Issue number to triage"
         required: false
         default: ""
-        type: string
       run_id:
-        description: "Optional failed workflow run ID to triage"
+        description: "Failed workflow run ID"
         required: false
         default: ""
-        type: string
-
-permissions:
-  contents: read
-  issues: write
-  actions: write
 
 jobs:
-  triage-failure:
+  chief:
     if: >-
+      github.event_name == 'issues' ||
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure') ||
-      (github.event_name == 'issues' && !contains(github.event.issue.labels.*.name, 'bot-triage') && (github.event.action == 'opened' || github.event.label.name == 'auto-fix'))
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure')
     uses: carmelsinaitabor/bot-hub/.github/workflows/reusable_chief.yml@main
     with:
       issue_number: ${{ github.event.inputs.issue_number || github.event.issue.number || '' }}
