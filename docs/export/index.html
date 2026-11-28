@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>website-to-compute Docs</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  body{font-family:system-ui,sans-serif;font-size:14pt;line-height:1.6;max-width:960px;margin:auto;padding:18px;background:#f8fafc;color:#0f172a}
+  .card{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:20px;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#eff6ff}
+  pre{background:#0f172a;color:#f8fafc;padding:10px;border-radius:8px;overflow-x:auto}
+  nav a{margin-right:14px;font-weight:600;color:#1d4ed8;text-decoration:none}
+  @media print{nav{display:none}.card{border:none;page-break-after:always}}
+</style></head><body>
+<div class="card"><h1 style="margin:0 0 8px">website-to-compute</h1>
+<nav><a href="#CONTEXT.md">Context</a><a href="#ARCHITECTURE.md">Architecture</a><a href="#OPERATIONS.md">Operations</a></nav></div>
+<section id="CONTEXT.md" class="card"><script type="text/plain" class="src"># Context: `carmelsinaitabor/website-to-compute`
+- **Purpose:** A website you can deploy to Fastly Compute!
+- **Timezone:** `Asia/Singapore` (`UTC+8`)
+- **Entrypoint:** Standard repo workflow
+- **Bot Hub:** `bot_chief.yml`, `bot_coder.yml`, `build_docs.yml` (`gemini-3.8-flash`)
+</script><div class="dst"></div></section><section id="ARCHITECTURE.md" class="card"><script type="text/plain" class="src"># Architecture — `website-to-compute`
+
+```mermaid
+flowchart LR
+    A[Trigger SGT] --&gt; B[website-to-compute] --&gt; C[GitHub Actions] --&gt; D[14pt PDF &amp; Visual HTML]
+    C -. failure .-&gt; E[bot-hub Chief] -. fix .-&gt; F[bot-hub Coder]
+```
+</script><div class="dst"></div></section><section id="OPERATIONS.md" class="card"><script type="text/plain" class="src"># Operations — `website-to-compute`
+
+| Item | Target | Notes |
+| :--- | :--- | :--- |
+| **Context** | `docs/CONTEXT.md` | Run `ctx website-to-compute` for AI handover |
+| **14pt PDF** | `docs/export/website-to-compute-docs.pdf` | Auto-built on push to `main` |
+</script><div class="dst"></div></section>
+<script>
+  mermaid.initialize({startOnLoad:false});
+  document.querySelectorAll(".card").forEach(c=>{
+    const s=c.querySelector(".src"); if(!s)return;
+    const d=c.querySelector(".dst"); d.innerHTML=marked.parse(s.textContent);
+    d.querySelectorAll("pre code.language-mermaid").forEach(b=>{const m=document.createElement("div");m.className="mermaid";m.textContent=b.textContent;b.parentElement.replaceWith(m);});
+  });
+  mermaid.run({querySelector:".mermaid"});
+</script></body></html>
